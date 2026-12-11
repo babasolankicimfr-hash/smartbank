@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "SmartBank Digital Banking & ATM API",
+    "_postman_id": "smartbank-api-v1",
+    "description": "Complete REST API collection for SmartBank (Auth, Accounts, Transactions, ATM Mode, Admin).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"SB100001\",\n  \"password\": \"Customer@123\"\n}" }
+      }
+    },
+    {
+      "name": "Auth - Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Kavya Rao\",\n  \"email\": \"kavya@example.com\",\n  \"phone\": \"9876543219\",\n  \"address\": \"Pune, Maharashtra\",\n  \"accountType\": \"SAVINGS\",\n  \"initialDeposit\": 10000,\n  \"password\": \"Customer@123\",\n  \"atmPin\": \"2580\"\n}" }
+      }
+    },
+    {
+      "name": "Account - Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/accounts/dashboard"
+      }
+    },
+    {
+      "name": "Transactions - Cash Deposit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/transactions/deposit",
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 2500.00,\n  \"remarks\": \"Postman Cash Deposit\",\n  \"idempotencyKey\": \"pm-dep-001\"\n}" }
+      }
+    },
+    {
+      "name": "Transactions - Fund Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/transactions/transfer",
+        "body": { "mode": "raw", "raw": "{\n  \"beneficiaryAccountNumber\": \"401100001002\",\n  \"amount\": 1000.00,\n  \"pin\": \"1234\",\n  \"remarks\": \"Invoice Settlement\",\n  \"idempotencyKey\": \"pm-xfer-001\"\n}" }
+      }
+    },
+    {
+      "name": "ATM - Authenticate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/atm/authenticate",
+        "body": { "mode": "raw", "raw": "{\n  \"cardOrAccountNumber\": \"4532000010001001\",\n  \"pin\": \"1234\"\n}" }
+      }
+    },
+    {
+      "name": "Admin - Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/dashboard"
+      }
+    }
+  ]
+}

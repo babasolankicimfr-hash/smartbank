@@ -1,0 +1,51 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: smartbank-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/smartbank_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:smartbank}
+    password: ${SPRING_DATASOURCE_PASSWORD:smartbank123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+smartbank:
+  jwt:
+    secret: ${JWT_SECRET:U21hcnRCYW5rU2VjdXJlSldUU2VjcmV0S2V5Rm9ySFM1MTJBdXRoZW50aWNhdGlvbjIwMjY=}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  security:
+    max-pin-attempts: 3
+    pin-lock-minutes: 15
+    suspicious-amount-threshold: 50000.00
+    rate-limit:
+      auth-per-minute: 20
+      transaction-per-minute: 30
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.smartbank: INFO
+    org.springframework.security: WARN
