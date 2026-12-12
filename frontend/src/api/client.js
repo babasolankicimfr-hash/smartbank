@@ -33,8 +33,15 @@ apiClient.interceptors.response.use(
   }
 );
 
-export const extractError = (err, fallback = 'Operation failed') =>
-  err?.response?.data?.message || err?.message || fallback;
+export const extractError = (err, fallback = 'Operation failed') => {
+  if (err?.response?.data?.message) {
+    return err.response.data.message;
+  }
+  if (err?.response?.status >= 500 && typeof err?.response?.data !== 'object') {
+    return 'Unable to reach the SmartBank backend on port 8080. Please start the Spring Boot backend.';
+  }
+  return err?.message || fallback;
+};
 
 export const generateIdempotencyKey = () =>
   `sb-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
